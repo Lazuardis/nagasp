@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Susu Kambing Etawa Instant is coming soon. A simple, elegant product landing page for goat milk powder."
+      content="Koleksi produk Naga SP segera hadir untuk pemesanan online, dengan Susu Kambing Etawa Instant sebagai produk utama."
     />
     <title>Susu Kambing Etawa Instant | Coming Soon</title>
     <style>
@@ -15,13 +15,16 @@
         --mint: #edf8ef;
         --cream: #fffaf1;
         --milk: #ffffff;
-        --gold: #d7a84b;
-        --rose: #ca3650;
+        --gold: #d8a332;
+        --honey: #f1c65b;
+        --rose: #c3323e;
         --ink: #183326;
         --muted: #627369;
         --line: rgba(24, 51, 38, 0.14);
-        --shadow: 0 24px 70px rgba(15, 89, 52, 0.18);
-        --font-sans: Aptos, "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        --shadow: 0 18px 45px rgba(15, 89, 52, 0.12);
+        --font-sans:
+          Aptos, "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial,
+          sans-serif;
       }
 
       * {
@@ -38,13 +41,17 @@
         font-family: var(--font-sans);
         color: var(--ink);
         background:
-          linear-gradient(115deg, rgba(237, 248, 239, 0.92), rgba(255, 250, 241, 0.86)),
+          linear-gradient(
+            120deg,
+            rgba(237, 248, 239, 0.95),
+            rgba(255, 250, 241, 0.9)
+          ),
           repeating-linear-gradient(
             115deg,
-            rgba(31, 143, 77, 0.05) 0,
-            rgba(31, 143, 77, 0.05) 1px,
+            rgba(31, 143, 77, 0.04) 0,
+            rgba(31, 143, 77, 0.04) 1px,
             transparent 1px,
-            transparent 28px
+            transparent 32px
           ),
           var(--cream);
       }
@@ -67,7 +74,7 @@
       }
 
       .site-header {
-        width: min(1120px, calc(100% - 32px));
+        width: min(1180px, calc(100% - 32px));
         min-height: 76px;
         margin: 0 auto;
         display: flex;
@@ -95,14 +102,10 @@
         box-shadow: 0 10px 24px rgba(31, 143, 77, 0.14);
       }
 
-      .brand-mark svg {
-        width: 23px;
-        height: 23px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.9;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+      .brand-mark img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
       }
 
       .header-note {
@@ -112,14 +115,14 @@
       }
 
       .hero {
-        width: min(1120px, calc(100% - 32px));
+        width: min(1180px, calc(100% - 32px));
         min-height: calc(100vh - 76px);
         margin: 0 auto;
         display: grid;
-        grid-template-columns: minmax(0, 1.04fr) minmax(280px, 0.86fr);
-        align-items: center;
-        gap: clamp(34px, 7vw, 88px);
-        padding: 36px 0 68px;
+        grid-template-columns: minmax(360px, 0.88fr) minmax(520px, 1.12fr);
+        align-items: end;
+        gap: clamp(28px, 4vw, 64px);
+        padding: 28px 0 58px;
       }
 
       .eyebrow {
@@ -138,26 +141,26 @@
         content: "";
         width: 34px;
         height: 2px;
-        background: var(--gold);
+        background: var(--honey);
       }
 
       h1 {
-        max-width: 680px;
+        max-width: 660px;
         margin: 0;
         color: var(--deep-leaf);
         font-family: var(--font-sans);
-        font-size: clamp(2.7rem, 6.6vw, 5.45rem);
-        line-height: 1.02;
-        font-weight: 780;
+        font-size: clamp(2.65rem, 5.8vw, 5.1rem);
+        line-height: 1;
+        font-weight: 760;
         letter-spacing: 0;
       }
 
       .lead {
-        max-width: 600px;
+        max-width: 580px;
         margin: 24px 0 0;
         color: #40564a;
         font-size: clamp(1rem, 1.45vw, 1.13rem);
-        line-height: 1.72;
+        line-height: 1.68;
       }
 
       .launch-strip {
@@ -180,7 +183,7 @@
 
       .launch-strip strong {
         display: block;
-        color: var(--leaf);
+        color: var(--deep-leaf);
         font-size: 1.24rem;
         line-height: 1;
         font-weight: 750;
@@ -225,19 +228,19 @@
 
       .notify button {
         border: 0;
-        background: var(--leaf);
+        background: var(--deep-leaf);
         color: white;
         padding: 0 22px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 14px 30px rgba(31, 143, 77, 0.26);
+        box-shadow: 0 12px 24px rgba(15, 89, 52, 0.22);
         transition:
           transform 180ms ease,
           background 180ms ease;
       }
 
       .notify button:hover {
-        background: var(--deep-leaf);
+        background: var(--leaf);
         transform: translateY(-1px);
       }
 
@@ -255,105 +258,45 @@
         place-items: center;
       }
 
-      .product-stage::before {
-        content: "";
-        position: absolute;
-        inset: 8% 2% 5% 12%;
-        border: 1px solid rgba(31, 143, 77, 0.2);
-        background:
-          linear-gradient(150deg, rgba(255, 255, 255, 0.75), rgba(237, 248, 239, 0.48)),
-          repeating-linear-gradient(
-            125deg,
-            rgba(31, 143, 77, 0.08) 0,
-            rgba(31, 143, 77, 0.08) 1px,
-            transparent 1px,
-            transparent 18px
-          );
-        border-radius: 8px;
-        transform: rotate(-3deg);
-      }
-
-      .product-frame {
+      .collection-frame {
         position: relative;
-        width: min(360px, 82vw);
-        padding: clamp(20px, 5vw, 34px);
-        border: 1px solid rgba(31, 143, 77, 0.24);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.72);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(16px);
+        width: min(690px, 100%);
       }
 
-      .product-frame::after {
-        content: "Instant goat milk powder";
-        position: absolute;
-        left: 20px;
-        right: 20px;
-        bottom: -18px;
-        display: block;
-        min-height: 36px;
-        padding: 9px 12px;
-        border-radius: 8px;
-        background: var(--rose);
-        color: white;
-        font-size: 0.8rem;
-        font-weight: 800;
-        text-align: center;
-        box-shadow: 0 14px 26px rgba(202, 54, 80, 0.2);
-      }
-
-      .product-frame img {
+      .collection-frame img {
         display: block;
         width: 100%;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 16 / 9;
         object-fit: contain;
-        filter: drop-shadow(0 22px 24px rgba(15, 89, 52, 0.22));
-      }
-
-      .product-badge {
-        position: absolute;
-        top: 38px;
-        right: -10px;
-        width: 104px;
-        min-height: 104px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        border: 1px solid rgba(215, 168, 75, 0.4);
-        background: var(--cream);
-        color: var(--deep-leaf);
-        font-family: var(--font-sans);
-        font-size: 0.92rem;
-        font-weight: 760;
-        text-align: center;
-        box-shadow: 0 14px 34px rgba(15, 89, 52, 0.14);
+        object-position: center bottom;
+        filter: drop-shadow(0 18px 18px rgba(15, 89, 52, 0.13));
       }
 
       .below-fold {
-        width: min(1120px, calc(100% - 32px));
+        width: min(1180px, calc(100% - 32px));
         margin: 0 auto;
-        padding: 0 0 48px;
+        padding: 0 0 52px;
       }
 
-      .promise {
+      .collection-list {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 18px;
       }
 
-      .promise article {
-        min-height: 150px;
+      .collection-list article {
+        min-height: 132px;
         border-top: 1px solid var(--line);
         padding-top: 20px;
       }
 
-      .promise h2 {
+      .collection-list h2 {
         margin: 0;
         color: var(--deep-leaf);
         font-size: 1rem;
       }
 
-      .promise p {
+      .collection-list p {
         margin: 10px 0 0;
         color: var(--muted);
         line-height: 1.6;
@@ -371,7 +314,8 @@
         .hero {
           min-height: auto;
           grid-template-columns: 1fr;
-          padding-top: 30px;
+          gap: 24px;
+          padding-top: 22px;
         }
 
         .hero-copy {
@@ -380,15 +324,21 @@
 
         .product-stage {
           order: 1;
-          min-height: 390px;
+          min-height: auto;
+          align-items: center;
+          padding: 8px 0 4px;
+        }
+
+        .collection-frame {
+          width: min(100%, 680px);
         }
 
         h1 {
-          font-size: clamp(2.55rem, 13vw, 4rem);
+          font-size: clamp(2.45rem, 12vw, 3.85rem);
         }
 
         .launch-strip,
-        .promise {
+        .collection-list {
           grid-template-columns: 1fr;
         }
 
@@ -409,14 +359,6 @@
         .notify button {
           width: 100%;
         }
-
-        .product-badge {
-          right: -2px;
-          top: 20px;
-          width: 88px;
-          min-height: 88px;
-          font-size: 0.9rem;
-        }
       }
 
       @media (max-width: 420px) {
@@ -430,10 +372,6 @@
           gap: 9px;
           font-size: 0.95rem;
         }
-
-        .product-frame::after {
-          font-size: 0.74rem;
-        }
       }
     </style>
   </head>
@@ -442,71 +380,95 @@
       <header class="site-header" aria-label="Site header">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M7.7 14.6c-2-1.2-3.2-3-3.2-5.1 0-2.8 2.2-5 5-5 1.8 0 3.4 1 4.3 2.4" />
-              <path d="M15.7 6.8c.8-1.4 2.1-2.3 3.8-2.3" />
-              <path d="M13.8 6.9c1.6 1.1 2.7 3.1 2.7 5.4 0 3.7-2.8 6.7-6.3 6.7-1.8 0-3.4-.8-4.5-2" />
-              <path d="M9.3 9.6c.7-.3 1.4-.4 2.2-.4 3.3 0 6 2.5 6 5.7 0 2-1 3.7-2.5 4.7" />
-            </svg>
+            <img src="assets/naga-sp-logo.png" alt="" />
           </span>
-          <span>Susu Kambing Etawa</span>
+          <span>Naga SP</span>
         </div>
-        <span class="header-note">Launching soon</span>
+        <span class="header-note">Coming Soon</span>
       </header>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow">Coming soon</p>
+          <p class="eyebrow">Naga SP</p>
           <h1 id="page-title">Susu Kambing Etawa Instant</h1>
           <p class="lead">
-            Produk susu kambing Etawa instant sedang kami siapkan untuk pemesanan online.
-            Praktis diseduh, ringan untuk rutinitas harian, dan hadir dengan kemasan hijau yang sudah familiar.
+            Produk utama dari koleksi Naga SP yang segera hadir untuk pemesanan
+            online. Praktis diseduh, ringan untuk rutinitas harian, dan ditemani
+            rangkaian madu serta rempah pilihan.
           </p>
 
           <div class="launch-strip" aria-label="Product highlights">
             <div>
-              <strong>Instant</strong>
-              <span>Easy to prepare</span>
+              <strong>Etawa</strong>
+              <span>Produk utama</span>
             </div>
             <div>
-              <strong>Kambing</strong>
-              <span>Susu bubuk Etawa</span>
+              <strong>Naga SP</strong>
+              <span>Koleksi lengkap</span>
             </div>
             <div>
-              <strong>Soon</strong>
+              <strong>Segera</strong>
               <span>Tersedia online</span>
             </div>
           </div>
 
           <form class="notify" id="notify-form">
             <label class="sr-only" for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="Masukkan email untuk kabar peluncuran" required />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Masukkan email untuk kabar peluncuran"
+              required
+            />
             <button type="submit">Kabari Saya</button>
           </form>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p
+            class="form-message"
+            id="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
         </div>
 
-        <div class="product-stage" aria-label="Product image">
-          <div class="product-frame">
-            <img src="assets/susu-kambing-etawa.jpg" alt="Susu Kambing Etawa Instant goat milk powder pack" />
-            <span class="product-badge">Segera hadir</span>
+        <div class="product-stage" aria-label="Koleksi produk Naga SP">
+          <div class="collection-frame">
+            <img
+              src="assets/naga-sp-collection.png"
+              alt="Koleksi produk Naga SP dengan Susu Kambing Etawa sebagai produk utama"
+            />
           </div>
         </div>
       </section>
 
-      <section class="below-fold" aria-label="Product notes">
-        <div class="promise">
+      <section class="below-fold" aria-label="Kategori produk Naga SP">
+        <div class="collection-list">
           <article>
-            <h2>Tampilan Natural</h2>
-            <p>Warna hijau dan krem mengikuti kemasan produk agar tampil bersih, natural, dan mudah dikenali.</p>
+            <h2>Susu Kambing</h2>
+            <p>
+              Susu Kambing Etawa Instant menjadi fokus utama untuk peluncuran
+              online pertama.
+            </p>
           </article>
           <article>
-            <h2>Halaman Ringan</h2>
-            <p>Struktur halaman dibuat ringan, langsung menampilkan produk, dan siap dipasang di Vercel.</p>
+            <h2>Madu</h2>
+            <p>
+              Rangkaian madu dalam beberapa ukuran untuk kebutuhan harian dan
+              keluarga.
+            </p>
           </article>
           <article>
-            <h2>Mudah Disesuaikan</h2>
-            <p>Tanggal rilis, nomor WhatsApp, atau integrasi email bisa ditambahkan saat detail penjualan sudah siap.</p>
+            <h2>Rempah</h2>
+            <p>
+              Varian madu rempah dan produk pendamping dengan karakter rasa yang
+              hangat.
+            </p>
+          </article>
+          <article>
+            <h2>Habbatussauda</h2>
+            <p>
+              Produk berbasis habbatussauda sebagai bagian dari koleksi Naga SP.
+            </p>
           </article>
         </div>
       </section>
