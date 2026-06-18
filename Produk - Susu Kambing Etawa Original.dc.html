@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FBF7EC;color:#20291D;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+</style>
+</helmet>
+
+<div style="overflow-x:hidden;">
+<dc-import name="SiteHeader" active="produk" hint-size="100%,70px"></dc-import>
+
+<!-- HERO -->
+<section style="padding:40px 28px 30px;background:linear-gradient(180deg,#F3ECD9,#FBF7EC);border-bottom:1px solid #EFE7D2;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#8A9580;margin-bottom:26px;flex-wrap:wrap;">
+      <a href="Naga SP Landing.dc.html" style="color:#2E7D3A;">Beranda</a>
+      <span style="opacity:0.6;">/</span>
+      <a href="Produk.dc.html" style="color:#2E7D3A;">Produk</a>
+      <span style="opacity:0.6;">/</span>
+      <span style="color:#4A5642;">Susu Kambing Etawa Original</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:48px;align-items:start;">
+      <!-- Gallery -->
+      <div style="display:flex;flex-direction:column;gap:16px;position:sticky;top:90px;">
+        <div style="position:relative;background:#fff;border:1px solid #EDEADD;border-radius:26px;padding:34px;box-shadow:0 18px 44px rgba(40,50,30,0.08);display:flex;align-items:center;justify-content:center;aspect-ratio:1.02;">
+          <img src="assets/products/etawa-original.jpg" alt="Susu Kambing Etawa Original Naga SP 250g" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 26px rgba(0,0,0,0.14));">
+        </div>
+      </div>
+
+      <!-- Buy panel -->
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:7px;background:#EAF3E7;color:#2E7D3A;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid #D6E7CF;">Susu Kambing Etawa</span>
+        <h1 style="font-size:42px;line-height:1.06;letter-spacing:-1.3px;font-weight:800;margin:15px 0 0;color:#16331F;">Susu Kambing Etawa Original</h1>
+        <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:17.5px;line-height:1.62;color:#566049;margin:13px 0 0;">Kualitas terbaik di kelasnya. Diproses dengan teknologi suhu rendah (low temperature) sehingga kandungan gizinya lebih terjaga — susu keluarga yang aman diminum setiap hari.</p>
+
+        <div style="display:flex;align-items:flex-end;gap:14px;margin-top:30px;">
+          <span style="font-size:38px;font-weight:800;color:#DB2B22;letter-spacing:-1px;line-height:1;">Rp 52.000</span>
+          <span style="font-size:14.5px;font-weight:600;color:#8A9580;padding-bottom:5px;">/ kemasan 250 g</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#8A9580;">Jumlah</span>
+          <div style="display:inline-flex;align-items:center;gap:0;background:#fff;border:1.5px solid #E3DCC8;border-radius:13px;overflow:hidden;">
+            <button type="button" onClick="{{ decQty }}" aria-label="Kurangi jumlah" style="width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;color:#1F6B36;" style-hover="background:#F0F5EC;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></svg>
+            </button>
+            <span style="min-width:46px;text-align:center;font-size:18px;font-weight:800;color:#1B3322;font-variant-numeric:tabular-nums;">{{ qty }}</span>
+            <button type="button" onClick="{{ incQty }}" aria-label="Tambah jumlah" style="width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;color:#1F6B36;" style-hover="background:#F0F5EC;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div style="font-family:'Raleway',sans-serif;font-size:15.5px;font-weight:500;color:#566049;margin-top:14px;">
+          Total untuk <strong style="color:#1B3322;">{{ qty }} kemasan</strong> &mdash; <strong style="color:#DB2B22;font-weight:800;">{{ total }}</strong>
+        </div>
+
+        <div style="margin-top:24px;">
+          <a href="{{ waOrder }}" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#1F6B36;color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:14px;box-shadow:0 12px 26px rgba(31,107,54,0.28);" style-hover="background:#19592D;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+            Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANFAAT -->
+<section id="manfaat" style="padding:72px 28px 16px;scroll-margin-top:120px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="max-width:680px;">
+      <span style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#A98C3C;">Manfaat Kesehatan</span>
+      <h2 style="font-size:34px;line-height:1.12;letter-spacing:-1px;font-weight:800;margin:12px 0 0;color:#16331F;">Tujuh manfaat untuk keluarga sehat</h2>
+      <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:17px;line-height:1.6;color:#566049;margin:13px 0 0;">Konsumsi rutin Susu Kambing Etawa Naga SP 250 g membantu mengatasi beragam gangguan kesehatan secara alami.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:34px;">
+      <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="7">
+        <div style="display:flex;gap:16px;background:#fff;border:1px solid #EDEADD;border-radius:18px;padding:22px;box-shadow:0 8px 22px rgba(40,50,30,0.04);">
+          <span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;background:#EAF3E7;color:#1F6B36;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;">{{ b.n }}</span>
+          <div>
+            <h3 style="font-size:16.5px;font-weight:700;margin:5px 0 0;color:#1B3322;line-height:1.3;">{{ b.t }}</h3>
+            <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:14.5px;line-height:1.55;color:#667059;margin:6px 0 0;">{{ b.d }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED VIDEO: CARA PENYAJIAN -->
+<section id="cara-penyajian" style="padding:64px 28px 76px;scroll-margin-top:120px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:center;">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:8px;background:#FCE9E8;color:#DB2B22;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid #F4D2D0;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          Video Pilihan
+        </span>
+        <div style="position:relative;margin-top:18px;border-radius:24px;overflow:hidden;background:#0F2516;border:1px solid #EDEADD;box-shadow:0 22px 50px rgba(40,50,30,0.16);aspect-ratio:16/9;">
+          <video ref="{{ videoRef }}" src="assets/video/cara-penyajian-etawa.mp4#t=2" controls="{{ true }}" playsInline="{{ true }}" preload="metadata" controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture="{{ true }}" onPlay="{{ onPlay }}" onPause="{{ onPause }}" style="width:100%;height:100%;object-fit:contain;background:#0F2516;display:block;"></video>
+          <sc-if value="{{ showPlay }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ playVideo }}" aria-label="Putar video cara penyajian" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;background:rgba(15,37,22,0.34);transition:background .2s ease;" style-hover="background:rgba(15,37,22,0.2);">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,0.96);box-shadow:0 12px 30px rgba(0,0,0,0.35);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#1F6B36" style="margin-left:4px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </span>
+            </button>
+          </sc-if>
+        </div>
+      </div>
+      <div>
+        <span style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#A98C3C;">Cara Penyajian</span>
+        <h2 style="font-size:33px;line-height:1.12;letter-spacing:-0.9px;font-weight:800;margin:12px 0 0;color:#16331F;">Cara menyeduh yang benar</h2>
+        <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:16.5px;line-height:1.6;color:#566049;margin:13px 0 0;">Ikuti langkah sederhana berikut agar rasa dan kandungan gizi susu tetap optimal. Tonton videonya untuk panduan lengkap.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px;">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;gap:15px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#1F6B36;color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;">{{ s.n }}</span>
+              <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:15.5px;line-height:1.5;color:#3A4634;margin:5px 0 0;">{{ s.d }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:#EAF3E7;border:1px solid #D6E7CF;border-radius:24px;padding:34px 38px;margin-top:36px;">
+      <span style="flex-shrink:0;width:60px;height:60px;border-radius:16px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(40,80,40,0.1);">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6B36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      </span>
+      <div style="flex:1;min-width:280px;">
+        <h3 style="font-size:21px;font-weight:800;margin:0;color:#16331F;letter-spacing:-0.4px;">Aturan minum untuk terapi penyembuhan</h3>
+        <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:16px;line-height:1.6;color:#3F4B38;margin:9px 0 0;">Minum <strong>2 kali sehari</strong> — pagi dan sore. Larutkan 1 sachet atau 2 sendok makan susu, lalu seduh dengan ± 200 cc air hangat. <span style="color:#8A9580;">Informasi produk bukan pengganti anjuran medis.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED -->
+<section style="padding:0 28px 88px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px;">
+      <div>
+        <span style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#A98C3C;">Lengkapi Koleksi</span>
+        <h2 style="font-size:30px;line-height:1.14;letter-spacing:-0.8px;font-weight:800;margin:10px 0 0;color:#16331F;">Varian lain yang sering dipesan</h2>
+      </div>
+      <a href="Produk.dc.html" style="display:inline-flex;align-items:center;gap:8px;color:#1F6B36;font-weight:700;font-size:15px;" style-hover="gap:11px;">
+        Lihat semua produk
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px;">
+      <sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #EDEADD;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(40,50,30,0.05);">
+          <div style="aspect-ratio:1.08;background:#fff;border-bottom:1px solid #F0EDE2;display:flex;align-items:center;justify-content:center;padding:18px;">
+            <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.12));">
+          </div>
+          <div style="padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;">
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#2E7D3A;">{{ p.cat }}</span>
+            <h3 style="font-size:16.5px;font-weight:700;margin:7px 0 0;color:#1B3322;line-height:1.25;">{{ p.name }}</h3>
+            <div style="flex:1;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;">
+              <span style="font-size:19px;font-weight:800;color:#DB2B22;letter-spacing:-0.5px;">{{ p.price }}</span>
+              <a href="{{ p.wa }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#1F6B36;color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;" style-hover="background:#19592D;">Pesan</a>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { playing: false, qty: 1 };
+  videoRef = React.createRef();
+  renderVals() {
+    const num = '6281200001234';
+    const UNIT = 52000;
+    const playVideo = () => {
+      const v = this.videoRef.current;
+      if (v) { try { v.currentTime = 0; } catch (e) {} const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    };
+    const onPlay = () => { if (!this.state.playing) this.setState({ playing: true }); };
+    const onPause = () => { if (this.state.playing) this.setState({ playing: false }); };
+    const wa = (msg) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    const order = (name) => wa('Halo Naga SP, saya tertarik memesan ' + name + '. Mohon info ketersediaan & ongkir ya.');
+
+    const qty = this.state.qty;
+    const rupiah = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const total = rupiah(UNIT * qty);
+    const incQty = () => this.setState(s => ({ qty: Math.min(99, s.qty + 1) }));
+    const decQty = () => this.setState(s => ({ qty: Math.max(1, s.qty - 1) }));
+
+    const waOrder = order(qty + ' kemasan Susu Kambing Etawa Original 250 g (total ' + total + ')');
+
+    const benefits = [
+      { t: 'Pencernaan & lambung', d: 'Membantu meredakan kelebihan asam lambung (kembung) dan maag kronis.' },
+      { t: 'Meredakan alergi', d: 'Baik untuk alergi pada kulit serta organ pernapasan dan pencernaan.' },
+      { t: 'Kesehatan paru-paru', d: 'Mendukung penderita asma, TBC, dan infeksi paru-paru akut maupun menahun.' },
+      { t: 'Fungsi ginjal', d: 'Membantu kelainan fungsi ginjal (nephrotic syndrome) dan menurunkan asam urat tinggi.' },
+      { t: 'Persendian & tulang', d: 'Bermanfaat untuk reumatik dan menjaga kesehatan tulang dari osteoporosis.' },
+      { t: 'Stamina & vitalitas', d: 'Memulihkan daya tahan tubuh serta menjaga tenaga dan vitalitas harian.' },
+      { t: 'Vitalitas pria & wanita', d: 'Membantu menjaga gairah dan mengatasi keluhan impotensi/frigiditas.' }
+    ].map((b, i) => ({ ...b, n: i + 1 }));
+
+    const steps = [
+      { d: 'Tuang 1 sachet atau 2 sendok makan susu ke dalam gelas.' },
+      { d: 'Seduh dengan ± 200 cc air hangat — jangan gunakan air mendidih.' },
+      { d: 'Aduk merata hingga susu larut sempurna.' },
+      { d: 'Untuk terapi, minum 2 kali sehari pada pagi dan sore hari.' }
+    ].map((s, i) => ({ ...s, n: i + 1 }));
+
+    const relRaw = [
+      { name: 'Susu Kambing Etawa Coklat', cat: 'Susu Kambing Etawa', price: 'Rp 52.000', img: 'assets/products/etawa-coklat.jpg' },
+      { name: 'Susu Kambing Etawa Madu', cat: 'Susu Kambing Etawa', price: 'Rp 52.000', img: 'assets/products/etawa-madu.jpg' },
+      { name: 'Subusama Susu Buah Sayur Madu', cat: 'Susu Kambing Etawa', price: 'Rp 52.000', img: 'assets/products/etawa-subusama.jpg' },
+      { name: 'Susu Kambing Etawa Go Jack', cat: 'Susu Kambing Go Jack', price: 'Rp 37.000', img: 'assets/products/gojack-original.jpg' }
+    ];
+    const related = relRaw.map(p => ({ ...p, wa: order(p.name) }));
+
+    return { waOrder, qty, total, incQty, decQty, benefits, steps, related, videoRef: this.videoRef, showPlay: !this.state.playing, playVideo, onPlay, onPause };
+  }
+}
+</script>
+</body>
+</html>

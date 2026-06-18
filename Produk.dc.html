@@ -32,10 +32,10 @@
     </div>
     <span style="display:inline-flex;align-items:center;gap:7px;background:#EAF3E7;color:#2E7D3A;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid #D6E7CF;">Katalog Lengkap</span>
     <h1 style="font-size:48px;line-height:1.05;letter-spacing:-1.4px;font-weight:800;margin:16px 0 0;color:#16331F;">Semua Produk Naga SP</h1>
-    <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.6;color:#566049;margin:14px 0 0;max-width:620px;">Rangkaian susu kambing Etawa, madu murni, dan herbal pilihan — dipilih untuk kesehatan keluarga Indonesia. Pesan langsung lewat WhatsApp.</p>
+    <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.6;color:#566049;margin:14px 0 0;max-width:620px;">Rangkaian susu kambing Etawa, sari nabati, rempah, dan mie pilihan — dipilih untuk kesehatan keluarga Indonesia. Pesan langsung lewat WhatsApp.</p>
     <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;">
       <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
-        <span style="{{ c.style }}">{{ c.label }}</span>
+        <button type="button" onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
       </sc-for>
     </div>
   </div>
@@ -45,13 +45,15 @@
   <div style="max-width:1180px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px;">
       <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
-        <div style="background:#fff;border:1px solid #EDEADD;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(20,40,25,0.04);">
-          <div style="position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#F4F8F1,#EAF1E5);display:flex;align-items:center;justify-content:center;overflow:hidden;">
-            <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ true }}">
-              <span style="position:absolute;top:13px;left:13px;z-index:2;background:#DB2B22;color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:0.3px;">{{ p.badge }}</span>
+        <div style="background:#fff;border:1px solid #EDEADD;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(40,50,30,0.05);">
+          <div style="position:relative;aspect-ratio:1.08;background:#fff;border-bottom:1px solid #F0EDE2;display:flex;align-items:center;justify-content:center;padding:18px;">
+            <sc-if value="{{ p.badge }}" hint-placeholder-val="">
+              <span style="position:absolute;top:14px;left:14px;z-index:2;background:#DB2B22;color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:0.3px;">{{ p.badge }}</span>
             </sc-if>
             <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
-              <img src="{{ p.img }}" alt="{{ p.name }}" style="width:62%;filter:drop-shadow(0 14px 20px rgba(0,0,0,0.16));">
+              <a href="{{ p.link }}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">
+                <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.12));">
+              </a>
             </sc-if>
             <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}">
               <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(46,125,58,0.06) 0,rgba(46,125,58,0.06) 9px,transparent 9px,transparent 18px);display:flex;align-items:center;justify-content:center;">
@@ -61,9 +63,9 @@
           </div>
           <div style="padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;">
             <span style="font-size:11.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#2E7D3A;">{{ p.cat }}</span>
-            <h3 style="font-size:18px;font-weight:700;margin:7px 0 0;color:#1B3322;line-height:1.25;">{{ p.name }}</h3>
-            <p style="font-size:13.5px;line-height:1.55;color:#6B7663;margin:8px 0 0;flex:1;">{{ p.desc }}</p>
-            <div style="font-size:12.5px;color:#9AA391;margin-top:12px;">{{ p.size }}</div>
+            <a href="{{ p.link }}" style="color:inherit;text-decoration:none;" style-hover="color:#1F6B36;"><h3 style="font-size:18px;font-weight:700;margin:7px 0 0;color:inherit;line-height:1.25;">{{ p.name }}</h3></a>
+            <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#6B7663;background:#F4F2E8;border:1px solid #EAE6D7;padding:5px 11px;border-radius:999px;margin-top:11px;flex:0 0 auto;">{{ p.size }}</div>
+            <div style="flex:1;"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;">
               <span style="font-size:21px;font-weight:800;color:#DB2B22;letter-spacing:-0.5px;">{{ p.price }}</span>
               <a href="{{ p.wa }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#1F6B36;color:#fff;font-weight:700;font-size:13.5px;padding:10px 15px;border-radius:999px;" style-hover="background:#19592D;">
@@ -83,27 +85,43 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
+  state = { active: 'Semua' };
   renderVals() {
     const num = '6281200001234';
     const wa = (msg) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
     const order = (name) => wa('Halo Naga SP, saya tertarik memesan ' + name + '. Mohon info ketersediaan & ongkir ya.');
     const raw = [
-      { name: 'Susu Kambing Etawa Instan', cat: 'Susu Kambing', size: 'Box isi 6 × 25 g', desc: 'Original instan, kaya kalsium & mudah diseduh kapan saja.', price: 'Rp 65.000', img: 'assets/susu-kambing-etawa.png', badge: 'Terlaris' },
-      { name: 'Susu Kambing Etawa Madu', cat: 'Susu Kambing', size: 'Box isi 6 × 25 g', desc: 'Perpaduan susu kambing & madu asli, manis alami tanpa gula tambahan.', price: 'Rp 72.000', img: null, badge: '' },
-      { name: 'Madu Murni Premium', cat: 'Madu', size: 'Botol 250 g', desc: 'Madu hutan murni tanpa campuran, kaya antioksidan alami.', price: 'Rp 90.000', img: null, badge: '' },
-      { name: 'Madu Rempah', cat: 'Madu Herbal', size: 'Botol 250 g', desc: 'Racikan madu & rempah pilihan untuk menjaga stamina harian.', price: 'Rp 85.000', img: null, badge: '' },
-      { name: 'Madu Habbatussauda', cat: 'Madu Herbal', size: 'Botol 200 g', desc: 'Madu dengan jintan hitam, penjaga daya tahan tubuh.', price: 'Rp 95.000', img: null, badge: 'Favorit' },
-      { name: 'Subusama Susu Kambing Bubuk', cat: 'Susu Kambing', size: 'Botol 200 g', desc: 'Susu kambing bubuk praktis untuk kebutuhan keluarga.', price: 'Rp 60.000', img: null, badge: '' },
-      { name: 'Sari Kurma', cat: 'Herbal', size: 'Botol 250 g', desc: 'Ekstrak kurma alami, sumber energi cepat untuk segala usia.', price: 'Rp 55.000', img: null, badge: '' },
-      { name: 'Madu Anak', cat: 'Madu', size: 'Botol 130 g', desc: 'Madu lembut khusus si kecil agar lahap makan & tetap sehat.', price: 'Rp 68.000', img: null, badge: '' }
+      { name: 'Susu Kambing Etawa Original', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-original.jpg', badge: 'Terlaris' },
+      { name: 'Susu Kambing Etawa Coklat', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-coklat.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Madu', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-madu.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Plain Diamond', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-plain-diamond.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Subusama', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-subusama.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Go Jack Original', cat: 'Susu Kambing Go Jack', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/gojack-original.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Go Jack No Sugar', cat: 'Susu Kambing Go Jack', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 67.000', img: 'assets/products/gojack-nosugar.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Go Jack Coklat', cat: 'Susu Kambing Go Jack', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 40.000', img: 'assets/products/gojack-coklat.jpg', badge: '' },
+      { name: 'Sari Jagung', cat: 'Sari Nabati', size: 'Netto 250 g', price: 'Rp 37.000', img: 'assets/products/sari-jagung.jpg', badge: '' },
+      { name: 'Sari Wortel', cat: 'Sari Nabati', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-wortel.jpg', badge: '' },
+      { name: 'Sari Kacang Merah', cat: 'Sari Nabati', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-kacang-merah.jpg', badge: '' },
+      { name: 'Sari Kacang Hijau', cat: 'Sari Nabati', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-kacang-hijau.jpg', badge: '' },
+      { name: 'Sari Kedelai Instan', cat: 'Sari Nabati', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/sari-kedelai.jpg', badge: '' },
+      { name: 'Sari Rempah Dewi Anjani', cat: 'Rempah', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-rempah.jpg', badge: '' },
+      { name: 'Minuman Serbuk Talas Beneng', cat: 'Sari Nabati', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/talas-beneng.jpg', badge: '' },
+      { name: 'Mie Talas Beneng (Mitaben)', cat: 'Mie Instan', size: 'Netto 90 g', price: 'Rp 10.000', img: 'assets/products/mitaben.jpg', badge: '' }
     ];
-    const products = raw.map(p => ({ ...p, noImg: !p.img, wa: order(p.name) }));
+    const pageMap = { 'Susu Kambing Etawa Original': 'Produk - Susu Kambing Etawa Original.dc.html' };
+    const products = raw.map(p => ({ ...p, noImg: !p.img, wa: order(p.name), link: pageMap[p.name] }));
+    const active = this.state.active;
+    const visible = active === 'Semua' ? products : products.filter(p => p.cat === active);
 
-    const chipBase = 'display:inline-flex;align-items:center;padding:9px 17px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid;';
-    const cat = (label, on) => ({ label, style: chipBase + (on ? 'background:#1F6B36;color:#fff;border-color:#1F6B36;' : 'background:#fff;color:#4A5642;border-color:#E3DCC8;') });
-    const cats = [cat('Semua', true), cat('Susu Kambing', false), cat('Madu', false), cat('Madu Herbal', false), cat('Herbal', false)];
+    const chipBase = 'display:inline-flex;align-items:center;padding:9px 17px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid;cursor:pointer;font-family:inherit;';
+    const cat = (label) => ({
+      label,
+      onClick: () => this.setState({ active: label }),
+      style: chipBase + (active === label ? 'background:#1F6B36;color:#fff;border-color:#1F6B36;' : 'background:#fff;color:#4A5642;border-color:#E3DCC8;')
+    });
+    const cats = ['Semua', 'Susu Kambing Etawa', 'Susu Kambing Go Jack', 'Sari Nabati', 'Rempah', 'Mie Instan'].map(cat);
 
-    return { products, cats };
+    return { products: visible, cats };
   }
 }
 </script>

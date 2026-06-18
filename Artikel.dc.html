@@ -33,6 +33,11 @@
     <span style="display:inline-flex;align-items:center;gap:7px;background:#EAF3E7;color:#2E7D3A;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid #D6E7CF;">Tips &amp; Resep</span>
     <h1 style="font-size:48px;line-height:1.05;letter-spacing:-1.4px;font-weight:800;margin:16px 0 0;color:#16331F;">Artikel &amp; Inspirasi Sehat</h1>
     <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.6;color:#566049;margin:14px 0 0;max-width:600px;">Tips kesehatan, manfaat susu kambing, dan resep praktis untuk keseharian keluarga Anda.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
   </div>
 </section>
 
@@ -40,7 +45,7 @@
   <div style="max-width:1180px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;">
       <sc-for list="{{ articles }}" as="a" hint-placeholder-count="6">
-        <a href="#" style="background:#fff;border:1px solid #EDEADD;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(20,40,25,0.04);transition:transform .2s ease,box-shadow .2s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 30px rgba(20,40,25,0.1);">
+        <a href="{{ a.href }}" style="background:#fff;border:1px solid #EDEADD;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(20,40,25,0.04);transition:transform .2s ease,box-shadow .2s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 30px rgba(20,40,25,0.1);">
           <div style="aspect-ratio:16/9;background:{{ a.bg }};display:flex;align-items:flex-end;padding:16px;">
             <span style="background:rgba(255,255,255,0.92);color:#1F6B36;font-size:11.5px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;padding:5px 11px;border-radius:999px;">{{ a.tag }}</span>
           </div>
@@ -62,17 +67,28 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
+  state = { active: 'Semua' };
   renderVals() {
-    return {
-      articles: [
-        { tag: 'Manfaat', title: '7 Manfaat Susu Kambing Etawa untuk Keluarga', excerpt: 'Mengapa susu kambing lebih mudah dicerna dan kaya nutrisi penting bagi segala usia.', bg: 'linear-gradient(150deg,#2E7D3A,#1C5A2F)' },
-        { tag: 'Resep', title: 'Susu Kambing Hangat Madu untuk Malam Hari', excerpt: 'Resep sederhana yang menenangkan dan membantu tidur lebih nyenyak.', bg: 'linear-gradient(150deg,#C99A22,#9A7314)' },
-        { tag: 'Tips', title: 'Cara Menyimpan Madu agar Tetap Berkualitas', excerpt: 'Panduan praktis menjaga madu tetap murni dan tahan lama di rumah.', bg: 'linear-gradient(150deg,#3E6B45,#27502E)' },
-        { tag: 'Kesehatan', title: 'Menjaga Daya Tahan Tubuh Secara Alami', excerpt: 'Kombinasi herbal dan nutrisi harian untuk imun yang lebih kuat.', bg: 'linear-gradient(150deg,#B7842A,#8A6018)' },
-        { tag: 'Resep', title: 'Smoothie Sehat dengan Susu Kambing & Buah', excerpt: 'Sarapan cepat yang lezat dan penuh energi untuk memulai hari.', bg: 'linear-gradient(150deg,#2E7D3A,#1C5A2F)' },
-        { tag: 'Keluarga', title: 'Nutrisi Tepat untuk Tumbuh Kembang Anak', excerpt: 'Tips memilih asupan bergizi yang disukai si kecil setiap hari.', bg: 'linear-gradient(150deg,#3E6B45,#27502E)' }
-      ]
-    };
+    const all = [
+        { tag: 'Manfaat', title: '7 Manfaat Susu Kambing Etawa untuk Keluarga', excerpt: 'Mengapa susu kambing lebih mudah dicerna dan kaya nutrisi penting bagi segala usia.', bg: 'linear-gradient(150deg,#2E7D3A,#1C5A2F)', href: 'Artikel - 7 Manfaat Susu Kambing Etawa.dc.html' },
+        { tag: 'Resep', title: 'Susu Kambing Hangat Madu untuk Malam Hari', excerpt: 'Resep sederhana yang menenangkan dan membantu tidur lebih nyenyak.', bg: 'linear-gradient(150deg,#C99A22,#9A7314)', href: '#' },
+        { tag: 'Tips', title: 'Cara Menyimpan Madu agar Tetap Berkualitas', excerpt: 'Panduan praktis menjaga madu tetap murni dan tahan lama di rumah.', bg: 'linear-gradient(150deg,#3E6B45,#27502E)', href: '#' },
+        { tag: 'Kesehatan', title: 'Menjaga Daya Tahan Tubuh Secara Alami', excerpt: 'Kombinasi herbal dan nutrisi harian untuk imun yang lebih kuat.', bg: 'linear-gradient(150deg,#B7842A,#8A6018)', href: '#' },
+        { tag: 'Resep', title: 'Smoothie Sehat dengan Susu Kambing & Buah', excerpt: 'Sarapan cepat yang lezat dan penuh energi untuk memulai hari.', bg: 'linear-gradient(150deg,#2E7D3A,#1C5A2F)', href: '#' },
+        { tag: 'Keluarga', title: 'Nutrisi Tepat untuk Tumbuh Kembang Anak', excerpt: 'Tips memilih asupan bergizi yang disukai si kecil setiap hari.', bg: 'linear-gradient(150deg,#3E6B45,#27502E)', href: '#' }
+    ];
+    const active = this.state.active;
+    const articles = active === 'Semua' ? all : all.filter(a => a.tag === active);
+
+    const chipBase = 'display:inline-flex;align-items:center;padding:9px 17px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid;cursor:pointer;font-family:inherit;';
+    const cat = (label) => ({
+      label,
+      onClick: () => this.setState({ active: label }),
+      style: chipBase + (active === label ? 'background:#1F6B36;color:#fff;border-color:#1F6B36;' : 'background:#fff;color:#4A5642;border-color:#E3DCC8;')
+    });
+    const cats = ['Semua', 'Manfaat', 'Resep', 'Tips', 'Kesehatan', 'Keluarga'].map(cat);
+
+    return { articles, cats };
   }
 }
 </script>

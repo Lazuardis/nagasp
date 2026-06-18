@@ -97,7 +97,6 @@
         <img src="assets/drink-milk.png" alt="Dua orang menikmati segelas susu kambing" style="width:100%;max-width:480px;">
       </div>
     </div>
-    </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:46px;">
       <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
         <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Kaya Kalsium</h3>
@@ -124,7 +123,8 @@
         <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Diproses higienis tanpa bahan kimia berbahaya — murni dan aman.</p>
       </div>
     </div>
-  </section></div>
+  </div>
+</section>
 
 
 <section id="produk" style="padding:92px 28px;">
@@ -132,9 +132,9 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;">
       <div style="max-width:620px;">
         <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#C99A22;">Produk Pilihan</span>
-        <h2 style="font-size:40px;line-height:1.1;letter-spacing:-1px;font-weight:800;margin:12px 0 0;color:#16331F;">Rangkaian sehat keluarga Naga SP</h2>
+        <h2 style="font-size: 40px; line-height: 1.1; letter-spacing: -1px; font-weight: 800; margin: 12px 0 0; color: #16331F; width: 670px; height: 58px">Rangkaian sehat keluarga Naga SP</h2>
       </div>
-      <a href="{{ waMain }}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;color:#1F6B36;font-weight:700;font-size:15px;">Tanya katalog lengkap
+      <a href="Produk.dc.html" style="display:inline-flex;align-items:center;gap:8px;color:#1F6B36;font-weight:700;font-size:15px;">Lihat semua produk
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
     </div>
@@ -146,7 +146,9 @@
               <span style="position:absolute;top:14px;left:14px;background:#DB2B22;color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:0.3px;z-index:2;">{{ p.badge }}</span>
             </sc-if>
             <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
-              <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.12));">
+              <a href="{{ p.link }}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">
+                <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.12));">
+              </a>
             </sc-if>
             <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}">
               <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(46,125,58,0.06) 0,rgba(46,125,58,0.06) 9px,transparent 9px,transparent 18px);display:flex;align-items:center;justify-content:center;">
@@ -156,7 +158,7 @@
           </div>
           <div style="padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;">
             <span style="font-size:11.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#2E7D3A;">{{ p.cat }}</span>
-            <h3 style="font-size:18px;font-weight:700;margin:7px 0 0;color:#1B3322;line-height:1.25;">{{ p.name }}</h3>
+            <a href="{{ p.link }}" style="color:inherit;text-decoration:none;" style-hover="color:#1F6B36;"><h3 style="font-size:18px;font-weight:700;margin:7px 0 0;color:inherit;line-height:1.25;">{{ p.name }}</h3></a>
             <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#6B7663;background:#F4F2E8;border:1px solid #EAE6D7;padding:5px 11px;border-radius:999px;margin-top:11px;flex:0 0 auto;">{{ p.size }}</div>
             <div style="flex:1;"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;">
@@ -178,8 +180,8 @@
   <div style="max-width:1180px;margin:0 auto;position:relative;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:60px;">
       <div style="flex:1 1 420px;min-width:320px;">
-        <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#E0A12B;">Peluang Usaha</span>
-        <h2 style="font-size:42px;line-height:1.08;letter-spacing:-1px;font-weight:800;margin:14px 0 0;color:#fff;">Gabung Jadi Reseller<br>Naga SP</h2>
+        <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#E0A12B;">PELUANG KEMITRAAN</span>
+        <h2 style="font-size:42px;line-height:1.08;letter-spacing:-1px;font-weight:800;margin:14px 0 0;color:#fff;">Gabung Jadi Mitra<br>Naga SP</h2>
         <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.62;color:#C2D2B8;margin:18px 0 0;max-width:500px;">Produk kesehatan dengan permintaan tinggi dan repeat order yang stabil. Mulai usaha sehat Anda bersama brand yang sudah dipercaya keluarga Indonesia.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 26px;margin-top:30px;">
           <div style="display:flex;align-items:flex-start;gap:11px;">
@@ -200,7 +202,7 @@
           </div>
         </div>
         <a href="{{ waReseller }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:#E0A12B;color:#231803;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;margin-top:34px;box-shadow:0 12px 26px rgba(224,161,43,0.28);">
-          Daftar Jadi Reseller
+          Daftar Jadi Mitra
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
@@ -309,7 +311,7 @@
 <dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
 
 
-</x-dc>
+</div></x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   renderVals() {
@@ -334,7 +336,8 @@ class Component extends DCLogic {
       { name: 'Minuman Serbuk Talas Beneng', cat: 'Sari Nabati', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/talas-beneng.jpg', badge: '' },
       { name: 'Mie Talas Beneng (Mitaben)', cat: 'Mie Instan', size: 'Netto 90 g', price: 'Rp 10.000', img: 'assets/products/mitaben.jpg', badge: '' }
     ];
-    const products = raw.map(p => ({ ...p, noImg: !p.img, wa: order(p.name) }));
+    const pageMap = { 'Susu Kambing Etawa Original': 'Produk - Susu Kambing Etawa Original.dc.html' };
+    const products = raw.map(p => ({ ...p, noImg: !p.img, wa: order(p.name), link: pageMap[p.name] })).slice(0, 8);
     return {
       products,
       waMain: wa('Halo Naga SP, saya mau pesan produk. Mohon dibantu ya.'),

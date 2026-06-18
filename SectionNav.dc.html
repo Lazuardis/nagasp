@@ -20,7 +20,7 @@
       </button>
       <div style="font-size:10.5px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;color:#A98C3C;margin:0 0 11px;padding-left:22px;text-align:right;">Di halaman ini</div>
       <div style="display:flex;flex-direction:column;gap:2px;">
-        <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+        <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="5">
           <a href="{{ sec.href }}" style="{{ sec.style }}" style-hover="background:#EAF3E7;color:#1F6B36;">
             <span style="{{ sec.dotStyle }}"></span>
             {{ sec.label }}
@@ -34,7 +34,7 @@
     <button onClick="{{ toggle }}" aria-label="Tampilkan navigasi halaman" style="display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(251,247,236,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(20,40,25,0.08);border-right:none;border-radius:14px 0 0 14px;box-shadow:0 12px 30px rgba(20,40,25,0.14);padding:12px 9px;cursor:pointer;" style-hover="background:rgba(234,243,231,0.92);">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7E8A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;">
-        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
           <span style="{{ d.style }}"></span>
         </sc-for>
       </div>
@@ -54,6 +54,7 @@ class Component extends DCLogic {
       { href: '#manfaat', label: 'Manfaat', id: 'manfaat' },
       { href: '#produk', label: 'Produk Unggulan', id: 'produk' },
       { href: '#reseller', label: 'Peluang Reseller', id: 'reseller' },
+      { href: '#jangkauan', label: 'Jangkauan Nasional', id: 'jangkauan' },
       { href: '#kontak', label: 'Kontak', id: 'kontak' }
     ];
     this._onScroll = () => {
@@ -80,6 +81,7 @@ class Component extends DCLogic {
       { href: '#manfaat', label: 'Manfaat', id: 'manfaat' },
       { href: '#produk', label: 'Produk Unggulan', id: 'produk' },
       { href: '#reseller', label: 'Peluang Reseller', id: 'reseller' },
+      { href: '#jangkauan', label: 'Jangkauan Nasional', id: 'jangkauan' },
       { href: '#kontak', label: 'Kontak', id: 'kontak' }
     ];
     const cur = this.state.active;
