@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FBF7EC;color:#20291D;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  @keyframes nagaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes nagaPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.05);opacity:.8}}
+</style>
+</helmet>
+
+<div style="overflow-x:hidden;">
+
+<dc-import name="SiteHeader" active="beranda" hint-size="100%,70px"></dc-import>
+<dc-import name="SectionNav" hint-size="0,0"></dc-import>
+
+<section id="top" style="position:relative;padding:76px 28px 90px;">
+  <div style="position:absolute;top:-120px;right:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(76,166,76,0.16),rgba(76,166,76,0) 70%);pointer-events:none;"></div>
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:56px;position:relative;">
+    <div style="flex:1 1 420px;min-width:320px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#EAF3E7;color:#2E7D3A;font-weight:700;font-size:13px;padding:7px 15px;border-radius:999px;border:1px solid #D6E7CF;">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: rgb(76, 166, 76); display: inline-block;"></span>
+        Herbal &amp; Susu Kambing Etawa · Sejak 2012</span>
+      <h1 style="font-size:55px;line-height:1.04;letter-spacing:-1.6px;font-weight:800;margin:22px 0 0;color:#16331F;">
+        Sehat Alami Bersama<br><span style="color:#2E7D3A;">Susu Kambing Etawa</span>
+      </h1>
+      <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:19px;line-height:1.62;color:#4A5642;margin:22px 0 0;max-width:500px;">Susu kambing Etawa instan pilihan keluarga Indonesia, kaya kalsium, mudah dicerna, dan baik untuk daya tahan tubuh. Lengkap dengan rangkaian madu &amp; herbal pilihan Naga SP.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;">
+        <a href="{{ waMain }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:#1F6B36;color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;box-shadow:0 12px 26px rgba(31,107,54,0.3);">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+          Pesan via WhatsApp
+        </a>
+        <a href="#produk" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1C4A2C;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;border:1.5px solid #DCE6D4;">
+          Lihat Produk
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#46523E;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          100% Bahan Alami
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#46523E;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          Terdaftar BPOM &amp; Halal
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#46523E;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          Ribuan Pelanggan Setia
+        </span>
+      </div>
+    </div>
+    <div style="flex:1 1 380px;min-width:320px;display:flex;justify-content:center;position:relative;">
+      <div style="position:relative;width:420px;max-width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;">
+        <div style="position:absolute;inset:6%;border-radius:50%;background:linear-gradient(150deg,#2E7D3A,#1C5A2F);box-shadow:0 30px 70px rgba(28,90,47,0.32);"></div>
+        <div style="position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,0.22),rgba(255,255,255,0) 55%);"></div>
+        <div style="position:absolute;inset:-2%;border-radius:50%;border:1.5px dashed rgba(76,166,76,0.4);animation:nagaPulse 6s ease-in-out infinite;"></div>
+        <img src="assets/susu-kambing-etawa.png" alt="Susu Kambing Etawa Instan Naga SP" style="position:relative;width:74%;filter:drop-shadow(0 22px 30px rgba(0,0,0,0.35));animation:nagaFloat 6s ease-in-out infinite;">
+        <div style="position:absolute;top:8%;left:-6%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 28px rgba(0,0,0,0.14);text-align:left;">
+          <div style="font-size:12px;color:#7B8473;font-weight:600;">Mulai dari</div>
+          <div style="font-size:22px;font-weight:800;color:#DB2B22;letter-spacing:-0.5px;">Rp 37.000</div>
+        </div>
+        <div style="position:absolute;bottom:10%;right:-4%;background:#fff;border-radius:16px;padding:11px 16px;box-shadow:0 12px 28px rgba(0,0,0,0.14);display:flex;align-items:center;gap:9px;">
+          <span style="font-size:24px;">⭐</span>
+          <div style="text-align:left;">
+            <div style="font-size:18px;font-weight:800;color:#16331F;line-height:1;">4.9<span style="font-size:12px;color:#7B8473;font-weight:600;">/5</span></div>
+            <div style="font-size:11px;color:#7B8473;font-weight:600;">2.800+ ulasan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manfaat" style="background:#fff;padding:92px 28px;border-top:1px solid #EFE7D2;border-bottom:1px solid #EFE7D2;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:44px;">
+      <div style="flex:1 1 440px;min-width:300px;max-width:640px;">
+        <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#C99A22;">Mengapa Susu Kambing</span>
+        <h2 style="font-size:40px;line-height:1.1;letter-spacing:-1px;font-weight:800;margin:12px 0 0;color:#16331F;">Nutrisi yang lebih lembut, manfaat yang nyata</h2>
+        <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.6;color:#566049;margin:16px 0 0;">Susu kambing Etawa dikenal lebih mudah diserap tubuh dibanding susu biasa. Inilah alasan keluarga Indonesia mempercayai Naga SP.</p>
+      </div>
+      <div style="flex:1 1 360px;min-width:280px;display:flex;justify-content:center;">
+        <img src="assets/drink-milk.png" alt="Dua orang menikmati segelas susu kambing" style="width:100%;max-width:480px;">
+      </div>
+    </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:46px;">
+      <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
+        <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Kaya Kalsium</h3>
+        <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Mendukung kesehatan tulang, gigi, dan sendi untuk segala usia.</p>
+      </div>
+      <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
+        <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Mudah Dicerna</h3>
+        <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Butiran lemak lebih halus sehingga lembut di lambung dan ramah pencernaan.</p>
+      </div>
+      <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
+        <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Baik untuk Pernapasan</h3>
+        <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Secara tradisional dipercaya membantu meredakan keluhan sesak dan asma.</p>
+      </div>
+      <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
+        <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Tingkatkan Daya Tahan</h3>
+        <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Nutrisi alami yang membantu menjaga stamina dan imunitas tubuh.</p>
+      </div>
+      <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
+        <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Sumber Energi</h3>
+        <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Cocok menemani aktivitas padat — dari anak sekolah hingga lansia.</p>
+      </div>
+      <div style="background:#FBFAF4;border:1px solid #EDEADD;border-radius:20px;padding:28px;">
+        <h3 style="font-size:20px;font-weight:700;margin:0 0 8px;color:#1B3322;">Tanpa Pengawet</h3>
+        <p style="font-size:15px;line-height:1.6;color:#5E6B57;margin:0;">Diproses higienis tanpa bahan kimia berbahaya — murni dan aman.</p>
+      </div>
+    </div>
+  </section></div>
+
+
+<section id="produk" style="padding:92px 28px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;">
+      <div style="max-width:620px;">
+        <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#C99A22;">Produk Pilihan</span>
+        <h2 style="font-size:40px;line-height:1.1;letter-spacing:-1px;font-weight:800;margin:12px 0 0;color:#16331F;">Rangkaian sehat keluarga Naga SP</h2>
+      </div>
+      <a href="{{ waMain }}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;color:#1F6B36;font-weight:700;font-size:15px;">Tanya katalog lengkap
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:22px;margin-top:42px;">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+        <div style="background:#fff;border:1px solid #EDEADD;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(40,50,30,0.05);">
+          <div style="position:relative;aspect-ratio:1.08;background:#fff;border-bottom:1px solid #F0EDE2;display:flex;align-items:center;justify-content:center;padding:18px;">
+            <sc-if value="{{ p.badge }}" hint-placeholder-val="">
+              <span style="position:absolute;top:14px;left:14px;background:#DB2B22;color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:0.3px;z-index:2;">{{ p.badge }}</span>
+            </sc-if>
+            <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
+              <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.12));">
+            </sc-if>
+            <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(46,125,58,0.06) 0,rgba(46,125,58,0.06) 9px,transparent 9px,transparent 18px);display:flex;align-items:center;justify-content:center;">
+                <span style="font-family:'Plus Jakarta Sans',monospace;font-size:12px;font-weight:600;color:#8C9A82;background:rgba(255,255,255,0.7);padding:6px 12px;border-radius:8px;">foto produk</span>
+              </div>
+            </sc-if>
+          </div>
+          <div style="padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;">
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#2E7D3A;">{{ p.cat }}</span>
+            <h3 style="font-size:18px;font-weight:700;margin:7px 0 0;color:#1B3322;line-height:1.25;">{{ p.name }}</h3>
+            <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#6B7663;background:#F4F2E8;border:1px solid #EAE6D7;padding:5px 11px;border-radius:999px;margin-top:11px;flex:0 0 auto;">{{ p.size }}</div>
+            <div style="flex:1;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;">
+              <span style="font-size:21px;font-weight:800;color:#DB2B22;letter-spacing:-0.5px;">{{ p.price }}</span>
+              <a href="{{ p.wa }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#1F6B36;color:#fff;font-weight:700;font-size:13.5px;padding:10px 15px;border-radius:999px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+                Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="reseller" style="background:#16331F;color:#EAF1E4;padding:94px 28px;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-100px;left:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(76,166,76,0.18),transparent 70%);"></div>
+  <div style="max-width:1180px;margin:0 auto;position:relative;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:60px;">
+      <div style="flex:1 1 420px;min-width:320px;">
+        <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#E0A12B;">Peluang Usaha</span>
+        <h2 style="font-size:42px;line-height:1.08;letter-spacing:-1px;font-weight:800;margin:14px 0 0;color:#fff;">Gabung Jadi Reseller<br>Naga SP</h2>
+        <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.62;color:#C2D2B8;margin:18px 0 0;max-width:500px;">Produk kesehatan dengan permintaan tinggi dan repeat order yang stabil. Mulai usaha sehat Anda bersama brand yang sudah dipercaya keluarga Indonesia.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 26px;margin-top:30px;">
+          <div style="display:flex;align-items:flex-start;gap:11px;">
+            <span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#4CA64C;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16331F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span style="font-size:15px;font-weight:600;color:#E7EFE1;">Harga khusus reseller &amp; margin menarik</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:11px;">
+            <span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#4CA64C;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16331F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span style="font-size:15px;font-weight:600;color:#E7EFE1;">Modal terjangkau, tanpa target memberatkan</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:11px;">
+            <span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#4CA64C;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16331F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span style="font-size:15px;font-weight:600;color:#E7EFE1;">Produk terlaris dengan repeat order tinggi</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:11px;">
+            <span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#4CA64C;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16331F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span style="font-size:15px;font-weight:600;color:#E7EFE1;">Dukungan materi promosi &amp; pelatihan</span>
+          </div>
+        </div>
+        <a href="{{ waReseller }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:#E0A12B;color:#231803;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;margin-top:34px;box-shadow:0 12px 26px rgba(224,161,43,0.28);">
+          Daftar Jadi Reseller
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div style="flex:1 1 460px;min-width:320px;">
+        <div style="background:linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12);border-radius:26px;padding:20px 18px 6px;display:flex;align-items:flex-end;">
+          <img src="assets/product-lineup.png" alt="Rangkaian produk Naga SP" style="width:100%;filter:drop-shadow(0 18px 28px rgba(0,0,0,0.38));">
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:54px;">
+      <div style="text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:26px 18px;">
+        <div style="font-size:38px;font-weight:800;color:#fff;letter-spacing:-1px;">500+</div>
+        <div style="font-size:14px;color:#A9BB9F;font-weight:600;margin-top:4px;">Reseller aktif</div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:26px 18px;">
+        <div style="font-size:38px;font-weight:800;color:#fff;letter-spacing:-1px;">34</div>
+        <div style="font-size:14px;color:#A9BB9F;font-weight:600;margin-top:4px;">Provinsi terjangkau</div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:26px 18px;">
+        <div style="font-size:38px;font-weight:800;color:#fff;letter-spacing:-1px;">10rb+</div>
+        <div style="font-size:14px;color:#A9BB9F;font-weight:600;margin-top:4px;">Produk terkirim / bulan</div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:26px 18px;">
+        <div style="font-size:38px;font-weight:800;color:#fff;letter-spacing:-1px;">17+</div>
+        <div style="font-size:14px;color:#A9BB9F;font-weight:600;margin-top:4px;">Tahun pengalaman</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jangkauan" data-screen-label="Peta Jangkauan">
+  <dc-import name="Peta Jangkauan" hint-size="100%,600px"></dc-import>
+</section>
+
+<section id="kontak" style="padding:92px 28px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:48px;">
+      <div style="flex:1 1 380px;min-width:300px;display:flex;justify-content:center;">
+        <img src="assets/reseller-flow.png" alt="Alur distribusi Naga SP — dari produsen ke reseller hingga pelanggan" style="width:100%;max-width:470px;">
+      </div>
+      <div style="flex:1 1 440px;min-width:300px;">
+        <div style="max-width:560px;">
+          <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#C99A22;">Hubungi Kami</span>
+          <h2 style="font-size:38px;line-height:1.1;letter-spacing:-1px;font-weight:800;margin:12px 0 0;color:#16331F;">Siap melayani pesanan Anda</h2>
+          <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:17px;line-height:1.6;color:#566049;margin:14px 0 0;">Hubungi tim Naga SP untuk pemesanan, info produk, maupun kemitraan reseller.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px;">
+      <a href="{{ waMain }}" target="_blank" style="background:#fff;border:1px solid #EDEADD;border-radius:20px;padding:26px;display:block;">
+        <div style="width:48px;height:48px;border-radius:13px;background:#EAF3E7;display:flex;align-items:center;justify-content:center;color:#2E7D3A;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg></div>
+        <div style="font-size:13px;color:#9AA391;font-weight:600;margin-top:16px;">WhatsApp</div>
+        <div style="font-size:17px;font-weight:700;color:#1B3322;margin-top:3px;">+62 812 0000 1234</div>
+      </a>
+      <div style="background:#fff;border:1px solid #EDEADD;border-radius:20px;padding:26px;">
+        <div style="width:48px;height:48px;border-radius:13px;background:#EAF3E7;display:flex;align-items:center;justify-content:center;color:#2E7D3A;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+        <div style="font-size:13px;color:#9AA391;font-weight:600;margin-top:16px;">Telepon</div>
+        <div style="font-size:17px;font-weight:700;color:#1B3322;margin-top:3px;">(0274) 000 1234</div>
+      </div>
+      <div style="background:#fff;border:1px solid #EDEADD;border-radius:20px;padding:26px;">
+        <div style="width:48px;height:48px;border-radius:13px;background:#EAF3E7;display:flex;align-items:center;justify-content:center;color:#2E7D3A;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 5L2 7"></path></svg></div>
+        <div style="font-size:13px;color:#9AA391;font-weight:600;margin-top:16px;">Email</div>
+        <div style="font-size:17px;font-weight:700;color:#1B3322;margin-top:3px;">halo@nagasp.co.id</div>
+      </div>
+      <div style="background:#fff;border:1px solid #EDEADD;border-radius:20px;padding:26px;">
+        <div style="width:48px;height:48px;border-radius:13px;background:#EAF3E7;display:flex;align-items:center;justify-content:center;color:#2E7D3A;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+        <div style="font-size:13px;color:#9AA391;font-weight:600;margin-top:16px;">Alamat</div>
+        <div style="font-size:15px;font-weight:600;color:#1B3322;margin-top:3px;line-height:1.4;">Jl. Contoh Sehat No. 12,<br>Yogyakarta, Indonesia</div>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px;">
+      <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDEADD;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;color:#1B3322;">
+        <span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:#EAF3E7;align-items:center;justify-content:center;color:#2E7D3A;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"></path><path d="M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0 -6"></path><path d="M16.5 7.5v.01"></path></svg>
+        </span>
+        Instagram
+      </a>
+      <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDEADD;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;color:#1B3322;">
+        <span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:#EAF3E7;align-items:center;justify-content:center;color:#2E7D3A;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"></path></svg>
+        </span>
+        Facebook
+      </a>
+      <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDEADD;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;color:#1B3322;">
+        <span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:#EAF3E7;align-items:center;justify-content:center;color:#2E7D3A;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4v-12a5 5 0 0 0 5 5"></path></svg>
+        </span>
+        TikTok
+      </a>
+      <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDEADD;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;color:#1B3322;">
+        <span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:#EAF3E7;align-items:center;justify-content:center;color:#2E7D3A;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M4 10.5l1.5 -6h13l1.5 6"></path><path d="M4 10.5a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0 5 0"></path><path d="M5 21v-9"></path><path d="M19 21v-9"></path><path d="M9.5 21v-4a1.5 1.5 0 0 1 1.5 -1.5h2a1.5 1.5 0 0 1 1.5 1.5v4"></path></svg>
+        </span>
+        Tokopedia
+      </a>
+      <a href="#" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDEADD;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;color:#1B3322;">
+        <span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:#EAF3E7;align-items:center;justify-content:center;color:#2E7D3A;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l.867 12.143a2 2 0 0 0 2 1.857h10.276a2 2 0 0 0 2 -1.857l.867 -12.143h-16"></path><path d="M8.5 7c0 -1.653 1.5 -4 3.5 -4s3.5 2.347 3.5 4"></path><path d="M9.5 17c.413 .462 1 1 2.5 1s2.5 -.897 2.5 -2s-1 -1.5 -2.5 -2s-2 -1.47 -2 -2c0 -1.104 1 -2 2 -2s1.5 0 2.5 1"></path></svg>
+        </span>
+        Shopee
+      </a>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const num = '6281200001234';
+    const wa = (msg) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    const order = (name) => wa('Halo Naga SP, saya tertarik memesan ' + name + '. Mohon info ketersediaan & ongkir ya.');
+    const raw = [
+      { name: 'Susu Kambing Etawa Original', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-original.jpg', badge: 'Terlaris' },
+      { name: 'Susu Kambing Etawa Coklat', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-coklat.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Madu', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-madu.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Plain Diamond', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-plain-diamond.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Subusama', cat: 'Susu Kambing Etawa', size: 'Netto 250 g', price: 'Rp 52.000', img: 'assets/products/etawa-subusama.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Go Jack Original', cat: 'Susu Kambing Go Jack', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/gojack-original.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Go Jack No Sugar', cat: 'Susu Kambing Go Jack', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 67.000', img: 'assets/products/gojack-nosugar.jpg', badge: '' },
+      { name: 'Susu Kambing Etawa Go Jack Coklat', cat: 'Susu Kambing Go Jack', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 40.000', img: 'assets/products/gojack-coklat.jpg', badge: '' },
+      { name: 'Sari Jagung', cat: 'Sari Nabati', size: 'Netto 250 g', price: 'Rp 37.000', img: 'assets/products/sari-jagung.jpg', badge: '' },
+      { name: 'Sari Wortel', cat: 'Sari Nabati', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-wortel.jpg', badge: '' },
+      { name: 'Sari Kacang Merah', cat: 'Sari Nabati', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-kacang-merah.jpg', badge: '' },
+      { name: 'Sari Kacang Hijau', cat: 'Sari Nabati', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-kacang-hijau.jpg', badge: '' },
+      { name: 'Sari Kedelai Instan', cat: 'Sari Nabati', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/sari-kedelai.jpg', badge: '' },
+      { name: 'Sari Rempah Dewi Anjani', cat: 'Rempah', size: 'Netto 150 g', price: 'Rp 37.000', img: 'assets/products/sari-rempah.jpg', badge: '' },
+      { name: 'Minuman Serbuk Talas Beneng', cat: 'Sari Nabati', size: 'Netto 200 g (8 × 25 g)', price: 'Rp 37.000', img: 'assets/products/talas-beneng.jpg', badge: '' },
+      { name: 'Mie Talas Beneng (Mitaben)', cat: 'Mie Instan', size: 'Netto 90 g', price: 'Rp 10.000', img: 'assets/products/mitaben.jpg', badge: '' }
+    ];
+    const products = raw.map(p => ({ ...p, noImg: !p.img, wa: order(p.name) }));
+    return {
+      products,
+      waMain: wa('Halo Naga SP, saya mau pesan produk. Mohon dibantu ya.'),
+      waReseller: wa('Halo Naga SP, saya tertarik menjadi reseller/distributor. Mohon info paket & harga khususnya.')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FBF7EC;color:#16331F;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  @keyframes pinDrop{
+    0%{opacity:0;transform:translate(-50%,-100%) translateY(-72px) scale(.5);}
+    55%{opacity:1;transform:translate(-50%,-100%) translateY(6px) scale(1.06);}
+    78%{transform:translate(-50%,-100%) translateY(-3px) scale(.99);}
+    100%{opacity:1;transform:translate(-50%,-100%) translateY(0) scale(1);}
+  }
+  @keyframes pinRipple{
+    0%{opacity:.6;transform:translate(-50%,-50%) scale(.4);}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(3.6);}
+  }
+  @keyframes pinGlow{
+    0%,100%{opacity:.22;transform:translate(-50%,-50%) scale(.85);}
+    50%{opacity:.55;transform:translate(-50%,-50%) scale(1.4);}
+  }
+  @keyframes mapFade{from{opacity:0;}to{opacity:1;}}
+  @keyframes ringSpin{to{transform:rotate(360deg);}}
+</style>
+</helmet>
+
+<div style="position:relative;min-height:600px;padding:46px 52px 40px;background:#FBF7EC;overflow:hidden;">
+
+  <div style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(46,125,58,0.10),rgba(46,125,58,0) 68%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-180px;left:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(224,161,43,0.08),rgba(224,161,43,0) 70%);pointer-events:none;"></div>
+
+  <sc-if value="{{ showHeading }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;max-width:560px;">
+      <span style="display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:#C99A22;">
+        <span style="width:22px;height:2px;background:#C99A22;display:inline-block;"></span>
+        Jangkauan Nasional
+      </span>
+      <h2 style="font-size:36px;line-height:1.1;letter-spacing:-1px;font-weight:800;margin:14px 0 0;color:#16331F;">Mitra &amp; Reseller Tersebar di Nusantara</h2>
+      <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:16.5px;line-height:1.6;color:#566049;margin:12px 0 0;">Dari Jawa, Bali, Kalimantan, Sumatera, hingga Sulawesi — keluarga Naga SP terus tumbuh di seluruh negeri.</p>
+    </div>
+  </sc-if>
+
+  <div style="position:relative;width:100%;max-width:980px;margin:26px auto 0;">
+    <div style="position:relative;width:100%;aspect-ratio:1000 / 368;">
+      <img src="https://simplemaps.com/static/svg/country/id/all/id.svg" alt="Peta Indonesia" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(34%) sepia(48%) saturate(560%) hue-rotate(86deg) brightness(93%) contrast(90%);opacity:.92;animation:mapFade 1s ease both;" />
+
+      <sc-for list="{{ pins }}" as="p" hint-placeholder-count="8">
+        <div style="{{ p.wrapStyle }}" aria-label="{{ p.name }}">
+          <div style="{{ p.glowStyle }}"></div>
+          <div style="{{ p.rippleStyle }}"></div>
+          <svg style="{{ p.pinStyle }}" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20C24 5.37 18.63 0 12 0z" fill="{{ p.color }}"></path>
+            <circle cx="12" cy="12" r="4.4" fill="#fff"></circle>
+          </svg>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1120,&quot;height&quot;:600},&quot;markerColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#DB2B22&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;playbackSpeed&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Normal&quot;,&quot;options&quot;:[&quot;Lambat&quot;,&quot;Normal&quot;,&quot;Cepat&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;showHeading&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { count: 0 };
+
+  componentDidMount() { this._mounted = true; this._t = setTimeout(() => this.run(), 450); }
+  componentWillUnmount() { this._mounted = false; clearTimeout(this._t); }
+
+  speed() {
+    const s = this.props.playbackSpeed || 'Normal';
+    return s === 'Lambat' ? 880 : s === 'Cepat' ? 430 : 640;
+  }
+
+  run() {
+    if (!this._mounted) return;
+    const total = 8;
+    const step = this.speed();
+    const hold = 2800;
+    const gap = 750;
+    const tick = (i) => {
+      if (!this._mounted) return;
+      if (i <= total) {
+        this.setState({ count: i });
+        this._t = setTimeout(() => tick(i + 1), step);
+      } else {
+        this._t = setTimeout(() => {
+          if (!this._mounted) return;
+          this.setState({ count: 0 });
+          this._t = setTimeout(() => this.run(), gap);
+        }, hold);
+      }
+    };
+    tick(1);
+  }
+
+  renderVals() {
+    const color = this.props.markerColor || '#DB2B22';
+    const base = [
+      { n: 'Jawa Timur',         x: 38.48, y: 80.73 },
+      { n: 'Jawa Tengah',        x: 32.61, y: 78.07 },
+      { n: 'Jawa Barat',         x: 27.39, y: 75.59 },
+      { n: 'Bali',               x: 43.70, y: 84.47 },
+      { n: 'Kalimantan Selatan', x: 44.13, y: 52.82 },
+      { n: 'Kalimantan Timur',   x: 46.30, y: 31.80 },
+      { n: 'Sumatera Selatan',   x: 19.57, y: 53.42 },
+      { n: 'Sulawesi Barat',     x: 52.83, y: 46.53 }
+    ];
+    const count = this.state.count;
+    const glowFill = 'color-mix(in srgb,' + color + ' 55%, transparent)';
+    const ox = 0.8, oy = -1.3; // nudge all pins slightly northeast
+    const pins = base.map((p, i) => {
+      const on = i < count;
+      const px = p.x + ox, py = p.y + oy;
+      return {
+        name: p.n,
+        color,
+        wrapStyle: { position: 'absolute', left: px + '%', top: py + '%', width: '0', height: '0', opacity: on ? 1 : 0, transition: 'opacity .35s ease', pointerEvents: 'none', zIndex: 10 + i },
+        glowStyle: { position: 'absolute', left: '0', top: '0', width: '26px', height: '26px', borderRadius: '50%', background: 'radial-gradient(circle,' + glowFill + ',transparent 70%)', animation: 'pinGlow 2.4s ease-in-out infinite' },
+        rippleStyle: { position: 'absolute', left: '0', top: '0', width: '17px', height: '17px', borderRadius: '50%', border: '1.5px solid ' + color, animation: on ? 'pinRipple 1.15s ease-out .12s 1 both' : 'none' },
+        pinStyle: { position: 'absolute', left: '0', top: '0', width: '20px', height: '27px', transformOrigin: '50% 100%', transform: 'translate(-50%,-100%)', animation: on ? 'pinDrop .74s cubic-bezier(.18,1.25,.5,1) both' : 'none', filter: 'drop-shadow(0 3px 4px ' + glowFill + ')' }
+      };
+    });
+    return { pins, showHeading: this.props.showHeading !== false };
+  }
+}
+</script>
+</body>
+</html>

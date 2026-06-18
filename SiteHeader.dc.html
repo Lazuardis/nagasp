@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+  <div style="backdrop-filter:blur(12px);background:rgba(251,247,236,0.9);border-bottom:1px solid #EFE7D2;">
+    <div style="max-width:1180px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+      <a href="Naga SP Landing.dc.html" style="display:flex;align-items:center;gap:11px;">
+        <img src="assets/dragon.png" alt="Naga SP" style="height:40px;width:auto;">
+        <span style="font-weight:800;font-size:21px;letter-spacing:-0.5px;color:#DB2B22;white-space:nowrap;">Naga<span style="color:#2E7D3A;"> SP</span></span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:3px;flex-wrap:wrap;">
+        <sc-for list="{{ pages }}" as="pg" hint-placeholder-count="5">
+          <a href="{{ pg.href }}" style="{{ pg.style }}" style-hover="background:#EEE6D2;color:#1F6B36;">
+            {{ pg.label }}
+            <sc-if value="{{ pg.external }}" hint-placeholder-val="{{ true }}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.45;"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+            </sc-if>
+          </a>
+        </sc-for>
+      </nav>
+      <a href="{{ waMain }}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#1F6B36;color:#fff;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(31,107,54,0.28);white-space:nowrap;" style-hover="background:#19592D;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+        Pesan via WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:120},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;beranda&quot;,&quot;tentang&quot;,&quot;produk&quot;,&quot;reseller&quot;,&quot;artikel&quot;],&quot;default&quot;:&quot;beranda&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showSections&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active || 'beranda';
+    const num = '6281200001234';
+    const wa = (msg) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+
+    const pageBase = 'position:relative;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:10px;font-size:15px;line-height:1;transition:background .18s ease,color .18s ease;';
+    const mkPage = (href, label, key) => ({
+      href, label,
+      external: active !== key,
+      style: pageBase + (active === key
+        ? 'font-weight:700;color:#1F6B36;background:#EAF3E7;'
+        : 'font-weight:600;color:#3A4634;')
+    });
+    const pages = [
+      mkPage('Naga SP Landing.dc.html', 'Beranda', 'beranda'),
+      mkPage('Tentang.dc.html', 'Tentang Kami', 'tentang'),
+      mkPage('Produk.dc.html', 'Produk', 'produk'),
+      mkPage('Reseller.dc.html', 'Reseller', 'reseller'),
+      mkPage('Artikel.dc.html', 'Artikel', 'artikel')
+    ];
+
+    return {
+      pages,
+      waMain: wa('Halo Naga SP, saya mau pesan produk. Mohon dibantu ya.')
+    };
+  }
+}
+</script>
+</body>
+</html>

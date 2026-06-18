@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FBF7EC;color:#20291D;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+</style>
+</helmet>
+
+<div style="overflow-x:hidden;">
+<dc-import name="SiteHeader" active="tentang" hint-size="100%,70px"></dc-import>
+
+<section style="padding:54px 28px 40px;background:linear-gradient(180deg,#F3ECD9,#FBF7EC);border-bottom:1px solid #EFE7D2;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#8A9580;margin-bottom:16px;">
+      <a href="Naga SP Landing.dc.html" style="color:#2E7D3A;">Beranda</a>
+      <span style="opacity:0.6;">/</span>
+      <span style="color:#4A5642;">Tentang Kami</span>
+    </div>
+    <span style="display:inline-flex;align-items:center;gap:7px;background:#EAF3E7;color:#2E7D3A;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid #D6E7CF;">Sejak 2012</span>
+    <h1 style="font-size:48px;line-height:1.05;letter-spacing:-1.4px;font-weight:800;margin:16px 0 0;color:#16331F;max-width:720px;">Merawat kesehatan keluarga Indonesia dengan bahan alami</h1>
+    <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.62;color:#566049;margin:16px 0 0;max-width:640px;">Naga SP hadir sejak 2012 sebagai produsen susu kambing Etawa, madu, dan herbal pilihan. Kami percaya nutrisi terbaik berasal dari bahan yang jujur dan diproses dengan teliti.</p>
+  </div>
+</section>
+
+<section style="padding:64px 28px;">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:52px;">
+    <div style="flex:1 1 380px;min-width:300px;display:flex;justify-content:center;">
+      <img src="assets/drink-milk.png" alt="Keluarga menikmati susu kambing Naga SP" style="width:100%;max-width:460px;">
+    </div>
+    <div style="flex:1 1 420px;min-width:300px;">
+      <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#C99A22;">Cerita Kami</span>
+      <h2 style="font-size:34px;line-height:1.12;letter-spacing:-1px;font-weight:800;margin:12px 0 16px;color:#16331F;">Dari dapur keluarga, untuk keluarga Indonesia</h2>
+      <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:17px;line-height:1.65;color:#566049;margin:0 0 14px;">Berawal dari kebutuhan akan susu yang lebih lembut dan mudah dicerna, Naga SP mengolah susu kambing Etawa pilihan menjadi produk instan yang praktis tanpa mengorbankan kualitas.</p>
+      <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:17px;line-height:1.65;color:#566049;margin:0;">Kini ribuan keluarga dan ratusan reseller mempercayai Naga SP — sebuah perjalanan yang kami jaga dengan komitmen pada bahan alami dan mutu yang konsisten.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 28px 72px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <h2 style="font-size:30px;font-weight:800;letter-spacing:-0.8px;color:#16331F;margin:0 0 32px;">Nilai yang kami pegang</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
+        <div style="background:#fff;border:1px solid #EDEADD;border-radius:20px;padding:28px 24px;">
+          <h3 style="font-size:19px;font-weight:700;margin:0 0 8px;color:#1B3322;">{{ v.title }}</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#6B7663;margin:0;">{{ v.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      values: [
+        { title: 'Bahan jujur', desc: 'Hanya bahan alami pilihan, tanpa pengawet dan tanpa janji berlebihan.' },
+        { title: 'Mutu konsisten', desc: 'Proses produksi terstandar agar setiap kemasan terjaga kualitasnya.' },
+        { title: 'Dekat dengan pelanggan', desc: 'Layanan ramah dan responsif, dari pemesanan hingga kemitraan reseller.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

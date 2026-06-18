@@ -1,0 +1,5 @@
+# Working files that should NOT be deployed to production
+uploads/
+screenshots/
+*.md
+.DS_Store

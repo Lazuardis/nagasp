@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+</helmet>
+
+<div style="position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;align-items:flex-end;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+
+  <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-right:16px;position:relative;background:rgba(251,247,236,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(20,40,25,0.08);border-radius:18px;box-shadow:0 16px 38px rgba(20,40,25,0.16);padding:13px 14px 14px 12px;min-width:196px;">
+      <button onClick="{{ toggle }}" aria-label="Sembunyikan navigasi" style="position:absolute;top:9px;left:9px;background:transparent;border:none;cursor:pointer;color:#9AA391;display:inline-flex;align-items:center;justify-content:center;padding:3px;" style-hover="color:#1F6B36;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+      </button>
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;color:#A98C3C;margin:0 0 11px;padding-left:22px;text-align:right;">Di halaman ini</div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+          <a href="{{ sec.href }}" style="{{ sec.style }}" style-hover="background:#EAF3E7;color:#1F6B36;">
+            <span style="{{ sec.dotStyle }}"></span>
+            {{ sec.label }}
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ collapsed }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ toggle }}" aria-label="Tampilkan navigasi halaman" style="display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(251,247,236,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(20,40,25,0.08);border-right:none;border-radius:14px 0 0 14px;box-shadow:0 12px 30px rgba(20,40,25,0.14);padding:12px 9px;cursor:pointer;" style-hover="background:rgba(234,243,231,0.92);">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7E8A73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+          <span style="{{ d.style }}"></span>
+        </sc-for>
+      </div>
+    </button>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:240,&quot;height&quot;:260}}">
+class Component extends DCLogic {
+  state = {
+    active: '',
+    collapsed: (typeof localStorage !== 'undefined' && localStorage.getItem('naga_sectionnav_collapsed') === '1')
+  };
+  componentDidMount() {
+    this.defs = [
+      { href: '#manfaat', label: 'Manfaat', id: 'manfaat' },
+      { href: '#produk', label: 'Produk Unggulan', id: 'produk' },
+      { href: '#reseller', label: 'Peluang Reseller', id: 'reseller' },
+      { href: '#kontak', label: 'Kontak', id: 'kontak' }
+    ];
+    this._onScroll = () => {
+      const threshold = Math.max(170, window.innerHeight * 0.35);
+      let current = '';
+      for (const d of this.defs) {
+        const el = document.getElementById(d.id);
+        if (el && el.getBoundingClientRect().top <= threshold) current = d.id;
+      }
+      if (current !== this.state.active) this.setState({ active: current });
+    };
+    window.addEventListener('scroll', this._onScroll, true);
+    window.addEventListener('resize', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll, true);
+      window.removeEventListener('resize', this._onScroll);
+    }
+  }
+  renderVals() {
+    const defs = [
+      { href: '#manfaat', label: 'Manfaat', id: 'manfaat' },
+      { href: '#produk', label: 'Produk Unggulan', id: 'produk' },
+      { href: '#reseller', label: 'Peluang Reseller', id: 'reseller' },
+      { href: '#kontak', label: 'Kontak', id: 'kontak' }
+    ];
+    const cur = this.state.active;
+    const rowBase = 'display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:11px;font-size:13.5px;line-height:1.1;transition:background .16s ease,color .16s ease;';
+    const sections = defs.map(d => {
+      const on = cur === d.id;
+      return {
+        href: d.href,
+        label: d.label,
+        style: rowBase + (on ? 'font-weight:700;color:#1F6B36;background:#EAF3E7;' : 'font-weight:600;color:#67725C;'),
+        dotStyle: 'flex-shrink:0;width:7px;height:7px;border-radius:50%;transition:all .16s ease;' + (on ? 'background:#2E7D3A;box-shadow:0 0 0 3px rgba(46,125,58,0.16);' : 'background:#CBCEC0;')
+      };
+    });
+    const dots = defs.map(d => {
+      const on = cur === d.id;
+      return {
+        style: 'border-radius:999px;transition:all .18s ease;' + (on ? 'width:6px;height:16px;background:#2E7D3A;' : 'width:6px;height:6px;background:#C7CABB;')
+      };
+    });
+
+    const toggle = () => {
+      const c = !this.state.collapsed;
+      this.setState({ collapsed: c });
+      try { localStorage.setItem('naga_sectionnav_collapsed', c ? '1' : '0'); } catch (e) {}
+    };
+
+    return {
+      sections,
+      dots,
+      expanded: !this.state.collapsed,
+      collapsed: this.state.collapsed,
+      toggle
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FBF7EC;color:#20291D;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+</style>
+</helmet>
+
+<div style="overflow-x:hidden;">
+<dc-import name="SiteHeader" active="reseller" hint-size="100%,70px"></dc-import>
+
+<section style="padding:54px 28px 60px;background:#16331F;color:#EAF1E4;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-120px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(76,166,76,0.2),transparent 70%);"></div>
+  <div style="max-width:1180px;margin:0 auto;position:relative;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#9FB293;margin-bottom:16px;">
+      <a href="Naga SP Landing.dc.html" style="color:#7FD08A;">Beranda</a>
+      <span style="opacity:0.6;">/</span>
+      <span style="color:#C2D2B8;">Reseller</span>
+    </div>
+    <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(224,161,43,0.18);color:#F0C063;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px;">Program Kemitraan</span>
+    <h1 style="font-size:48px;line-height:1.05;letter-spacing:-1.4px;font-weight:800;margin:16px 0 0;color:#fff;max-width:680px;">Bangun Usaha Sehat Bersama Naga SP</h1>
+    <p style="font-family:'Raleway',sans-serif;font-weight:500;font-size:18px;line-height:1.62;color:#C2D2B8;margin:16px 0 0;max-width:600px;">Produk kesehatan dengan permintaan tinggi dan repeat order stabil. Margin menarik, modal terjangkau, dan dukungan penuh dari tim kami.</p>
+    <a href="{{ waReseller }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:#E0A12B;color:#231803;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;margin-top:30px;box-shadow:0 12px 26px rgba(224,161,43,0.28);" style-hover="background:#F0B23E;">
+      Daftar Jadi Reseller
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:48px;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div style="text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:24px 16px;">
+          <div style="font-size:36px;font-weight:800;color:#fff;letter-spacing:-1px;">{{ s.num }}</div>
+          <div style="font-size:13.5px;color:#A9BB9F;font-weight:600;margin-top:4px;">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:72px 28px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <span style="font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#C99A22;">Keuntungan Mitra</span>
+    <h2 style="font-size:36px;line-height:1.1;letter-spacing:-1px;font-weight:800;margin:12px 0 40px;color:#16331F;max-width:560px;">Kenapa ribuan mitra memilih Naga SP</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+      <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #EDEADD;border-radius:20px;padding:26px 24px;">
+          <div style="width:46px;height:46px;border-radius:13px;background:#EAF3E7;display:flex;align-items:center;justify-content:center;color:#2E7D3A;font-weight:800;font-size:18px;">{{ b.no }}</div>
+          <h3 style="font-size:18px;font-weight:700;margin:16px 0 7px;color:#1B3322;">{{ b.title }}</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#6B7663;margin:0;">{{ b.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 28px 84px;">
+  <div style="max-width:1180px;margin:0 auto;background:linear-gradient(160deg,#FFFDF6,#F3ECD9);border:1px solid #EFE7D2;border-radius:28px;padding:48px 40px;text-align:center;">
+    <h2 style="font-size:30px;font-weight:800;letter-spacing:-0.8px;color:#16331F;margin:0;">Siap mulai? Tim kami siap bantu.</h2>
+    <p style="font-family:'Raleway',sans-serif;font-size:17px;color:#566049;margin:12px auto 26px;max-width:480px;">Chat sekarang untuk info paket reseller, harga khusus, dan materi promosi.</p>
+    <a href="{{ waReseller }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:#1F6B36;color:#fff;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;box-shadow:0 12px 26px rgba(31,107,54,0.28);" style-hover="background:#19592D;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+      Hubungi via WhatsApp
+    </a>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  renderVals() {
+    const num = '6281200001234';
+    const wa = (msg) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    return {
+      waReseller: wa('Halo Naga SP, saya tertarik menjadi reseller/distributor. Mohon info paket & harga khususnya.'),
+      stats: [
+        { num: '500+', label: 'Reseller aktif' },
+        { num: '34', label: 'Provinsi terjangkau' },
+        { num: '10rb+', label: 'Produk terkirim / bulan' },
+        { num: '17+', label: 'Tahun pengalaman' }
+      ],
+      benefits: [
+        { no: '1', title: 'Margin menarik', desc: 'Harga khusus reseller dengan keuntungan yang kompetitif di setiap penjualan.' },
+        { no: '2', title: 'Modal terjangkau', desc: 'Mulai tanpa target memberatkan — cocok untuk usaha rumahan maupun toko.' },
+        { no: '3', title: 'Repeat order tinggi', desc: 'Produk konsumsi harian dengan pelanggan yang terus kembali memesan.' },
+        { no: '4', title: 'Dukungan penuh', desc: 'Materi promosi, katalog, dan pelatihan singkat agar Anda cepat berjualan.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
